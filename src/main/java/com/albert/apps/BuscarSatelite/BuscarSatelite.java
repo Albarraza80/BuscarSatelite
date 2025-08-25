@@ -4,16 +4,23 @@ import com.albert.apps.BuscarSatelite.model.DTO.SateliteDTO;
 import com.albert.apps.BuscarSatelite.service.ConvierteDatos;
 import com.albert.apps.BuscarSatelite.service.UrlBuilder;
 import com.albert.apps.BuscarSatelite.service.ConsumoApi;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Scanner;
 
 @SpringBootApplication
 public class BuscarSatelite{
 
-	public static void main(String[] args) {
+	static ObjectMapper mapper = new ObjectMapper();
+
+	public static void main(String[] args)
+        throws JsonProcessingException{
 		SpringApplication.run( BuscarSatelite.class, args);
 		String latitud;
 		String longitud;
@@ -31,8 +38,8 @@ public class BuscarSatelite{
 		json = consumoApi.obtenerDatos();
 		System.out.println(json);
 		SateliteDTO[] datos =  convierteDatos.obtenerDatos( json, SateliteDTO[].class );
-
-		System.out.println( Arrays.toString( datos ) );
+		String datosJson = mapper.writerWithDefaultPrettyPrinter().writeValueAsString( datos );
+		System.out.println(datosJson);
 	}
 
 }
